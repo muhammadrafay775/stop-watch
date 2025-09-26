@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Futuristic Neon Stopwatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Digital Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Neon glowing digits */
+    .digital {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      text-shadow: 0 0 5px #00ffcc, 0 0 15px #00ffcc, 0 0 25px #00ffcc;
+      animation: neonGlow 1.5s infinite alternate;
+    }
+    @keyframes neonGlow {
+      from {
+        text-shadow: 0 0 5px #00ffcc, 0 0 15px #00ffcc, 0 0 25px #00ffcc;
+        color: #00ffaa;
+      }
+      to {
+        text-shadow: 0 0 15px #00ffe0, 0 0 35px #00ffe0, 0 0 55px #00ffe0;
+        color: #00ffff;
+      }
+    }
+
+    /* Neon glowing buttons */
+    .neon-btn {
+      font-family: 'Orbitron', sans-serif;
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 0 10px rgba(0,255,204,0.6), 0 0 20px rgba(0,255,204,0.4);
+    }
+    .neon-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(0,255,204,0.9), 0 0 40px rgba(0,255,204,0.7);
+    }
+
+    /* Animated neon border for card */
+    .neon-card {
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .neon-card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      background: linear-gradient(270deg, #00fff0, #00ff99, #00ccff, #00fff0);
+      background-size: 600% 600%;
+      border-radius: inherit;
+      filter: blur(6px);
+      animation: borderFlow 6s linear infinite;
+      z-index: -1;
+    }
+    .neon-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.85); /* Tailwind gray-800 with opacity */
+      border-radius: inherit;
+      z-index: -1;
+    }
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-black via-gray-900 to-gray-950 flex items-center justify-center min-h-screen p-4">
+
+  <div class="neon-card w-full max-w-md p-6 sm:p-8 text-center shadow-2xl">
+    <!-- Title -->
+    <h1 class="text-2xl sm:text-3xl font-extrabold mb-8 text-cyan-400 tracking-wider">Stopwatch</h1>
+
+    <!-- Timer Display -->
+    <div class="flex justify-center items-center space-x-4 sm:space-x-6 mb-10">
+      <div class="bg-gray-900 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-inner border border-gray-700">
+        <span id="min" class="text-4xl sm:text-5xl digital">00</span>
+        <p class="text-xs text-gray-400 mt-1">Minutes</p>
+      </div>
+      <div class="bg-gray-900 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-inner border border-gray-700">
+        <span id="sec" class="text-4xl sm:text-5xl digital">00</span>
+        <p class="text-xs text-gray-400 mt-1">Seconds</p>
+      </div>
+      <div class="bg-gray-900 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-inner border border-gray-700">
+        <span id="mili" class="text-4xl sm:text-5xl digital">00</span>
+        <p class="text-xs text-gray-400 mt-1">Milliseconds</p>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex justify-center flex-wrap gap-4">
+      <button onclick="start()" class="neon-btn px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-2xl">
+        Start
+      </button>
+      <button onclick="pause()" class="neon-btn px-6 py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-gray-900 font-semibold rounded-2xl">
+        Pause
+      </button>
+      <button onclick="reset()" class="neon-btn px-6 py-3 bg-gradient-to-r from-red-500 to-rose-600 text-white font-semibold rounded-2xl">
+        Reset
+      </button>
+    </div>
+  </div>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+<script src="SCRIPT.JS"></script>
+</body>
+</html>
